@@ -120,6 +120,7 @@ function makePath(sep, isWin) {
     },
     basename(p, ext) {
       p = String(p);
+      if (!isWin && p === ext) return "";
       let base;
       if (isWin) {
         const parts = p.split(splitRe).filter((x) => x !== "");
