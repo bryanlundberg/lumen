@@ -40,7 +40,8 @@ class Blob {
       off += c.length;
     }
     this[kBlobBytes] = all;
-    const type = options && options.type ? String(options.type) : "";
+    const typeValue = options?.type;
+    const type = typeValue === undefined ? "" : String(typeValue);
     // A Blob's type is lowercased; a value with out-of-range chars is dropped to "".
     this[kBlobType] = /[^ -~]/.test(type) ? "" : type.toLowerCase();
   }
