@@ -76,8 +76,11 @@ function structuredClone(value) {
     }
     if (v === null || typeof v !== "object") return v;
     if (seen.has(v)) return seen.get(v);
-    if (v instanceof Date) return new Date(v.getTime());
-    if (v instanceof RegExp) return new RegExp(v.source, v.flags);
+    if (v instanceof Date || v instanceof RegExp) {
+      const c = v instanceof Date ? new Date(v.getTime()) : new RegExp(v.source, v.flags);
+      seen.set(v, c);
+      return c;
+    }
     if (v instanceof Promise) {
       throw new DOMException("a Promise cannot be cloned", "DataCloneError");
     }
